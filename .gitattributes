@@ -1,0 +1,3 @@
+*.bundle binary
+*.patch -diff linguist-generated
+snapshots/** linguist-generated
