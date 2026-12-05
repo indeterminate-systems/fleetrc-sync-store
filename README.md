@@ -1,6 +1,6 @@
-# mirrord-environments
+# fleetrc-sync-store
 
-State store for Claude cloud sandboxes. The sandboxes are temporary containers that we don't control,
+State store for Claude cloud sandboxes (formerly `mirrord-environments`). The sandboxes are temporary containers that we don't control,
 so whatever is only inside one is lost when it stops. This repo keeps that state in Git.
 
 What an environment **is** (roles, tools, setup scripts, network, variable names, `.claude` templates)
@@ -23,7 +23,7 @@ snapshots/<environment>/<UTC time>-<session id prefix>/
 
 ## Use
 
-In a session that has both repos attached:
+In a session that has both repos attached (fleetrc writes to the `fleetrc-sync-store` checkout by default):
 
 ```bash
 fleetrc snapshot --commit          # writes here by default, then: git -C mirrord-environments push
