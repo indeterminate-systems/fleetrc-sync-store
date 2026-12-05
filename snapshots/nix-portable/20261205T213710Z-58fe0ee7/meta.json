@@ -1,0 +1,9 @@
+{
+  "captured_at": "20261205T213710Z",
+  "environment": "nix-portable",
+  "session_id": "58fe0ee7-0ca2-58e7-9d35-0b1d24da5224",
+  "role": "nix",
+  "fleetrc_rev": "b1e1e40c43c4019bbc891a997a1a444bd6079517",
+  "claude_code": "2.1.42",
+  "os": "Ubuntu 24.04.5 LTS"
+}
