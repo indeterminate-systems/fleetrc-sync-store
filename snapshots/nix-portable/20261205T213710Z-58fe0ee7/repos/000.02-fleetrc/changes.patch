@@ -1,0 +1,73 @@
+diff --git a/README.md b/README.md
+index d3e8990..194193e 100644
+--- a/README.md
++++ b/README.md
+@@ -85,11 +85,13 @@ to claude.ai is `update_environment`, which always asks you first.
+ **Live state (session → state repo → session).**
+ 
+ ```bash
+-fleetrc snapshot <state-repo> [--env NAME] [--transcripts] [--commit]
++fleetrc snapshot [<state-repo>] [--env NAME] [--transcripts] [--commit]
+ fleetrc restore  <state-repo>/snapshots/<env>/<time>-<session>
+ ```
+ 
+-A snapshot keeps, for every git checkout under `$FLEETRC_WORKSPACE` (default `/home/user`): unpushed
++The state repo is [indeterminate-systems/mirrord-environments](https://github.com/indeterminate-systems/mirrord-environments):
++by default `fleetrc snapshot` writes to `$FLEETRC_STATE`, else to the session's `mirrord-environments` checkout.
++Attach that repo to a session to snapshot from it. A snapshot keeps, for every git checkout under `$FLEETRC_WORKSPACE` (default `/home/user`): unpushed
+ commits as a git bundle, uncommitted changes as a patch, and untracked files (up to 5 MB each). It also
+ keeps `fleetrc status`, the Nix profiles' contents, toolchain versions, and Claude's memory and settings
+ from `~/.claude` (session transcripts only with `--transcripts`). Before keeping anything it searches
+diff --git a/nix/fleetrc.sh b/nix/fleetrc.sh
+index 1f87886..cac3f32 100644
+--- a/nix/fleetrc.sh
++++ b/nix/fleetrc.sh
+@@ -2,8 +2,9 @@
+ # fleetrc: apply a role to this box, report what it has, or carry its live state across sessions.
+ #   fleetrc apply <role>          build role.<role> from $FLEETRC_SRC (default: cwd) and install it
+ #   fleetrc status                show the applied role, its tools and which of its secrets are set
+-#   fleetrc snapshot <store> [--env NAME] [--transcripts] [--commit]
++#   fleetrc snapshot [<store>] [--env NAME] [--transcripts] [--commit]
+ #                                 copy this session's live state into <store>/snapshots/<env>/<time>/
++#                                 (store default: $FLEETRC_STATE, else $FLEETRC_WORKSPACE/mirrord-environments)
+ #   fleetrc restore <snapshot>    put a snapshot's work back into this session's checkouts
+ profile=/nix/var/nix/profiles/fleetrc
+ state=/etc/fleetrc
+@@ -54,6 +55,7 @@ status() {
+ # Before anything is kept, every file is scanned for the values of this session's secret-looking
+ # environment variables. One hit deletes the snapshot and fails, naming the variable, not the value.
+ workspace=${FLEETRC_WORKSPACE:-/home/user}
++default_store=${FLEETRC_STATE:-$workspace/mirrord-environments}
+ max_file=${FLEETRC_MAX_FILE:-5000000}
+ 
+ # Text views of everything in a snapshot for the secret scan. A bundle holds only the unpushed
+@@ -130,7 +132,9 @@ snapshot() {
+     esac
+     shift
+   done
+-  [ -n "$store" ] || die "usage: fleetrc snapshot <store> [--env NAME] [--transcripts] [--commit]"
++  [ -n "$store" ] || store=$default_store
++  [ -d "$store/.git" ] || die "no state repo at $store (attach indeterminate-systems/mirrord-environments, or pass <store>)"
++  store=$(realpath "$store")
+   [ -n "$env" ] || env=$(cat "$state/role" 2>/dev/null || echo unmanaged)
+   env=$(echo "$env" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g')
+   stamp=$(date -u +%Y%m%dT%H%M%SZ)
+@@ -158,6 +162,7 @@ snapshot() {
+   for repo in "$workspace"/*/ "$workspace"/*/*/; do
+     [ -d "$repo/.git" ] || continue
+     repo=${repo%/}
++    [ "$(realpath "$repo")" = "$store" ] && continue   # the state repo itself is not work to save
+     name=${repo#"$workspace"/}
+     snapshot_repo "$repo" "$dir/repos/${name//\//__}"
+   done
+diff --git a/templates/claude/CLAUDE.md b/templates/claude/CLAUDE.md
+index 5222f81..4866ffe 100644
+--- a/templates/claude/CLAUDE.md
++++ b/templates/claude/CLAUDE.md
+@@ -6,5 +6,5 @@ This session runs in a Claude cloud environment managed by fleetrc
+ - The environment's tools come from its fleetrc role: run `fleetrc status` to see the role, its tools
+   and which of its secrets are set.
+ - The container is thrown away when the session ends. Before stopping, keep unpushed work with
+-  `fleetrc snapshot <state-repo> --commit` and push the state repo, or push your branches.
++  `fleetrc snapshot --commit` (it writes to the mirrord-environments checkout) and push that repo, or push your branches.
+ - Never print or commit the value of an environment variable.
