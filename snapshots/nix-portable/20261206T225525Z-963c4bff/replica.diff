@@ -1,0 +1,58 @@
+1072d1071
+< CCR_AUTO_MODE_ALLOW
+1074d1072
+< CCR_AUTO_MODE_SOFT_DENY
+1244,1245c1242,1243
+< 000.02-fleetrc: 8eeae51 dirty=1
+< fleetrc-sync-store: 87c7d23 dirty=0
+---
+> 000.02-fleetrc: 025ca50 dirty=1
+> fleetrc-sync-store: d291a84 dirty=0
+1249c1247
+< backups/.claude.json.backup.1796595414679
+---
+> backups/.claude.json.backup.1796597811531
+1272c1270
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/6ba53849-2ee0-4cf0-957e-31c122ea1dd1/.in_use/1048
+1494c1492
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/cowork-plugin-management/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/cowork-plugin-management/.in_use/1048
+1506c1504
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/data/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/data/.in_use/1048
+1528c1526
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/design/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/design/.in_use/1048
+1541c1539
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/desktop-commander/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/desktop-commander/.in_use/1048
+1557c1555
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/engineering/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/engineering/.in_use/1048
+1574c1572
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/marketing/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/marketing/.in_use/1048
+1610c1608
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/modern-web-guidance/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/modern-web-guidance/.in_use/1048
+1833c1831
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/productivity/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/productivity/.in_use/1048
+1845c1843
+< plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/small-business/.in_use/140
+---
+> plugins/synced/9b4409c7-22fe-40ff-ba95-b8cd1cc627fb_367b07e2-22c6-4696-9f57-be2c85f675ea/small-business/.in_use/1048
+2064c2062
+< sessions/140.11787f9d56b4219720d6d94b4ef615cffd3db20d2ff0720b5f402c8a9e668651.key
+---
+> sessions/1048.75426759196cad815a56c594c26b8179126587bca4a34251f9a95afd9e302ffd.key
