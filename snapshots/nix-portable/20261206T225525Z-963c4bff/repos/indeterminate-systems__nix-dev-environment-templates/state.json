@@ -1,0 +1,7 @@
+{
+  "path": "/home/user/indeterminate-systems/nix-dev-environment-templates",
+  "remote": "https://github.com/indeterminate-systems/nix-dev-environment-templates",
+  "branch": "main",
+  "head": "6829a69a2a6fa4804b0fb58a016f25fd5003068e",
+  "upstream": "origin/main"
+}
