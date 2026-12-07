@@ -1,0 +1,3 @@
+role: nix
+tools: git jq ripgrep fd curl htop npins nixfmt nickel nls nix-output-monitor cachix shellcheck flyctl
+secret FLY_API_TOKEN: set
